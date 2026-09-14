@@ -17,3 +17,13 @@ output "load_balancer_dns" {
   description = "DNS name of the web tier's load balancer"
   value       = aws_lb.web.dns_name
 }
+
+output "app_instance_ids" {
+  description = "IDs of the app tier EC2 instances"
+  value       = [aws_instance.app_a.id, aws_instance.app_b.id]
+}
+
+output "database_endpoint" {
+  description = "Connection endpoint for the RDS database"
+  value       = aws_db_instance.main.endpoint
+}
