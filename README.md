@@ -62,9 +62,16 @@ Terraform, AWS provider, LocalStack, tflocal
 ```bash
 localstack start -d
 tflocal init
+
+# The database password is not stored in the code. Set it first:
+#   Windows (Command Prompt):  set TF_VAR_db_password=ChooseYourOwnLocalValue
+#   Mac/Linux:                 export TF_VAR_db_password=ChooseYourOwnLocalValue
+
 tflocal plan
 tflocal apply
 ```
+
+Note: LocalStack now requires a free account and an auth token (Hobby plan, non-commercial use).
 
 ## What I learned building this
 
@@ -81,10 +88,3 @@ tflocal apply
   when a local dev tool's internal state gets into a bad condition.
 - Designing tier isolation with security groups: each tier can only be
   reached by the tier directly above it, minimizing blast radius.
-
-## What's next
-
-- Full `terraform destroy` lifecycle demo
-- Re-run the same code against real AWS once cloud billing access is
-  available (the code is portable — only the provider's `endpoints`
-  block needs to be removed)
